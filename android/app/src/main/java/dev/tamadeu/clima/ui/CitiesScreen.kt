@@ -50,7 +50,7 @@ fun CitiesScreen(
             Spacer(Modifier.height(8.dp))
             OutlinedTextField(
                 value = vm.query,
-                onValueChange = vm::setQuery,
+                onValueChange = vm::search,
                 placeholder = { Text("Buscar cidade") },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),

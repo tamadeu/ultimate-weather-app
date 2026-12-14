@@ -70,7 +70,7 @@ class WeatherVm(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    fun setQuery(q: String) {
+    fun search(q: String) {
         query = q
         searchJob?.cancel()
         if (q.trim().length < 2) {

@@ -174,7 +174,7 @@ private fun DrawScope.cloud(dy: Float, color: Color = Color.White) {
     )
 }
 
-private fun DrawScope.drawWx(kind: Kind, day: Boolean) {
+internal fun DrawScope.drawWx(kind: Kind, day: Boolean) {
     val w = size.width
     when (kind) {
         Kind.CLEAR -> if (day) sun(center, w * 0.22f) else moon(center, w * 0.3f)

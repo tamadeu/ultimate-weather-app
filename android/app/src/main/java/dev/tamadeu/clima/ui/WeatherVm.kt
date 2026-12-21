@@ -13,6 +13,8 @@ import dev.tamadeu.clima.data.Api
 import dev.tamadeu.clima.data.Forecast
 import dev.tamadeu.clima.data.Place
 import dev.tamadeu.clima.data.Store
+import dev.tamadeu.clima.widget.ClimaWidget
+import androidx.glance.appwidget.updateAll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -61,6 +63,7 @@ class WeatherVm(app: Application) : AndroidViewModel(app) {
                 val f = Api.parse(raw)
                 store.cache(p.id, raw)
                 states[p.id] = Load.Ok(f)
+                if (places.firstOrNull()?.id == p.id) pokeWidgets()
             } catch (e: Exception) {
                 fetchedAt.remove(p.id)
                 if (states[p.id] !is Load.Ok) {
@@ -103,6 +106,12 @@ class WeatherVm(app: Application) : AndroidViewModel(app) {
         states.remove(p.id)
         store.drop(p.id)
         store.savePlaces(places)
+        pokeWidgets()
+    }
+
+    /** Redesenha os widgets da tela inicial com a previsão salva. */
+    private fun pokeWidgets() {
+        viewModelScope.launch { runCatching { ClimaWidget().updateAll(getApplication()) } }
     }
 
     fun setCurrent(lat: Double, lon: Double) {

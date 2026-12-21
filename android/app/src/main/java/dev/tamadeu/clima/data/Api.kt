@@ -32,6 +32,7 @@ data class Forecast(
     val current: Current,
     val hourly: Hourly,
     val daily: Daily,
+    val timezone: String = "",
 )
 
 @Serializable

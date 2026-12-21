@@ -35,6 +35,7 @@ import dev.tamadeu.clima.ui.BottomBar
 import dev.tamadeu.clima.ui.CitiesScreen
 import dev.tamadeu.clima.ui.WeatherPage
 import dev.tamadeu.clima.ui.WeatherVm
+import dev.tamadeu.clima.widget.RefreshWorker
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -48,7 +49,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent { App(vm, onLocate = ::requestLocation) }
-        if (savedInstanceState == null) requestLocation()
+        if (savedInstanceState == null) {
+            requestLocation()
+            RefreshWorker.schedule(this)
+        }
     }
 
     override fun onResume() {

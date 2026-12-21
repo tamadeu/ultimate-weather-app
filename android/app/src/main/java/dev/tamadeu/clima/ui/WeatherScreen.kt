@@ -223,7 +223,7 @@ private fun PageContent(place: Place, f: Forecast) {
     }
 }
 
-private fun summary(f: Forecast, start: Int): String {
+internal fun summary(f: Forecast, start: Int): String {
     val c = f.current
     val h = f.hourly
     fun at(i: Int): String {

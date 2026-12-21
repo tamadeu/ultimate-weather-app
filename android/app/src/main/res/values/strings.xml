@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">Clima</string>
+    <string name="widget_2x1">Temperatura e local</string>
+    <string name="widget_2x2">Temperatura e resumo</string>
+    <string name="widget_4x1">Temperatura e resumo em linha</string>
+    <string name="widget_4x2">Temperatura e próximos 4 dias</string>
 </resources>
